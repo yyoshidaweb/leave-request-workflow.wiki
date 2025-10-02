@@ -15,9 +15,9 @@ echo 'export PATH="$JAVA_HOME/bin:$PATH"' >> ~/.zshrc                 # JAVA_HOM
 source ~/.zshrc                                                        # ~/.zshrc の変更を即座に反映させる（新しいターミナルを開いたときと同じ状態にする）
 ```
 
-* 参照
-    * [Amazon Corretto 17 のインストール手順 \(macOS 11 以降\) \- Amazon Corretto 17](https://docs.aws.amazon.com/ja_jp/corretto/latest/corretto-17-ug/macos-install.html)
+## 参考リンク
+* [Amazon Corretto 17 のインストール手順 \(macOS 11 以降\) \- Amazon Corretto 17](https://docs.aws.amazon.com/ja_jp/corretto/latest/corretto-17-ug/macos-install.html)
 
 # Windowsの場合
-* 参照
-    * [Amazon Corretto 17 のインストール手順（Windows 10 以降） \- Amazon Corretto 17](https://docs.aws.amazon.com/ja_jp/corretto/latest/corretto-17-ug/windows-install.html)
+## 参考リンク
+* [Amazon Corretto 17 のインストール手順（Windows 10 以降） \- Amazon Corretto 17](https://docs.aws.amazon.com/ja_jp/corretto/latest/corretto-17-ug/windows-install.html)
