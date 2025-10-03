@@ -49,4 +49,9 @@ VScode上のターミナルに`Hello World`と表示されればOK
         * 「Spring Initializr」と入力して、Gradle プロジェクトの生成を開始する
         * バージョン等の選択肢はチュートリアルを参考にしながら、ウィザードに従って設定を進める
 
-チュートリアル通りブラウザ上で`Hello World!`を表示できたら開発環境構築完了
+# このリポジトリをgit cloneする
+```
+git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
+```
+* 参考リンク
+    * [リポジトリをクローンする \- GitHub Docs](https://docs.github.com/ja/repositories/creating-and-managing-repositories/cloning-a-repository)
