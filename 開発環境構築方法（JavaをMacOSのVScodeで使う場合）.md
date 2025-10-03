@@ -35,6 +35,8 @@ public class Hello {
 ```
 VScode上のターミナルに`Hello World`と表示されればOK
 
+4. 動作確認ができたら作成したフォルダは不要なので削除して構いません。
+
 * 参考リンク
     * [Javaをvscodeで使う\(macOS\) \#VSCode \- Qiita](https://qiita.com/kobari_h/items/4b39f4a9772cc4ee2b0a)
 
@@ -49,7 +51,12 @@ VScode上のターミナルに`Hello World`と表示されればOK
         * 「Spring Initializr」と入力して、Gradle プロジェクトの生成を開始する
         * バージョン等の選択肢はチュートリアルを参考にしながら、ウィザードに従って設定を進める
 
+ブラウザ上で、`Hello World!`が表示されればOK
+
+4. 動作確認ができたら作成したフォルダは不要なので削除して構いません。
+
 # このリポジトリをgit cloneする
+VScodeで任意のフォルダを開き、ターミナルで以下のコマンドを実行してこのリポジトリをgit cloneする
 ```
 git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
 ```
