@@ -38,7 +38,7 @@ VScode上のターミナルに`Hello World`と表示されればOK
 * 参考リンク
     * [Javaをvscodeで使う\(macOS\) \#VSCode \- Qiita](https://qiita.com/kobari_h/items/4b39f4a9772cc4ee2b0a)
 
-# Spring Boot Extension Pack インストール
+# Spring Boot Extension Packをインストール
 1. VScodeの拡張機能Spring Boot Extension Packをインストールする
     * 公式ドキュメント：[Spring Boot Extension Pack \- Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)
 2. VScodeを再起動
