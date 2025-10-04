@@ -1,33 +1,40 @@
-Spring Boot + Spring Securityでユーザー登録・認証機能を作成します。
-
 管理者も一般ユーザーも新規登録可能で、登録画面でラジオボタンにより権限を選択できる仕様です。
+DBに保存したユーザーでログインできる構成になっています。
 
-# ユーザー登録機能を実装する
-## 依存関係を追加する
-`build.gradle`ファイルの`dependencies`を以下のように変更する
+---
 
-`build.gradle`
+## 1. 依存関係を追加する
+
+`build.gradle` の `dependencies` に以下を追加します。
+
 ```gradle
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-web'
-	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
-	implementation 'org.springframework.boot:spring-boot-starter-security'
-	implementation 'org.springframework.boot:spring-boot-starter-validation'
-	compileOnly 'org.projectlombok:lombok'
-	developmentOnly 'org.springframework.boot:spring-boot-devtools'
-	runtimeOnly 'com.h2database:h2'
-	annotationProcessor 'org.projectlombok:lombok'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testImplementation 'org.springframework.security:spring-security-test'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    runtimeOnly 'com.h2database:h2'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 ```
 
-## Userエンティティ作成
+---
+
+## 2. Userエンティティ作成
 
 `src/main/java/com/example/demo/entity/User.java`
+
 ```java
+package com.example.demo.entity;
+
+import jakarta.persistence.*;
+
 @Entity
 @Table(name = "users")
 public class User {
@@ -45,26 +52,50 @@ public class User {
     // getter/setter省略
 }
 
-
 public enum Role {
     ROLE_USER,
     ROLE_ADMIN
 }
 ```
 
-## UserRepository作成
+---
+
+## 3. UserRepository 作成
+
+`src/main/java/com/example/demo/repository/UserRepository.java`
 
 ```java
+package com.example.demo.repository;
+
+import com.example.demo.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByUsername(String username);
 }
 ```
 
-## Security設定
+---
 
-`WebSecurityConfig.java`（Spring Security 6対応）
+## 4. セキュリティ設定
+
+`src/main/java/com/example/demo/config/WebSecurityConfig.java`
 
 ```java
+package com.example.demo.config;
+
+import com.example.demo.service.CustomUserDetailsService;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+import static org.springframework.security.config.Customizer.withDefaults;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+
 @Configuration
 @EnableWebSecurity
 public class WebSecurityConfig {
@@ -75,86 +106,28 @@ public class WebSecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http, CustomUserDetailsService userDetailsService) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/register", "/css/**").permitAll() // 誰でもアクセス可
+                .requestMatchers("/", "/register", "/css/**").permitAll()
                 .anyRequest().authenticated()
             )
-            .formLogin(withDefaults())
+            .formLogin(form -> form
+                .loginPage("/login")
+                .permitAll()
+            )
             .logout(withDefaults());
+
+        http.userDetailsService(userDetailsService);
 
         return http.build();
     }
 }
 ```
 
-## Controller作成
+---
 
-```java
-@Controller
-public class UserController {
-
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-
-    public UserController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
-
-    // ホームページ
-    @GetMapping("/")
-    public String home() {
-        return "home"; // home.html
-    }
-
-    // 新規登録画面
-    @GetMapping("/register")
-    public String showRegistrationForm(Model model) {
-        model.addAttribute("user", new User());
-        return "register"; // register.html
-    }
-
-    // 登録処理
-    @PostMapping("/register")
-    public String registerUser(@ModelAttribute User user) {
-        // パスワードをハッシュ化
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        userRepository.save(user);
-        return "redirect:/login"; // 登録後にログイン画面へ
-    }
-}
-```
-
-## HTMLフォーム（register.html）
-
-```html
-<form action="/register" method="post">
-  <label>ユーザー名：</label>
-  <input type="text" name="username" required><br>
-
-  <label>パスワード：</label>
-  <input type="password" name="password" required><br>
-
-  <label>権限：</label><br>
-  <input type="radio" name="role" value="ROLE_USER" checked> 一般ユーザー<br>
-  <input type="radio" name="role" value="ROLE_ADMIN"> 管理者<br>
-
-  <button type="submit">登録</button>
-</form>
-```
-
-## 参考リンク
-
-* [Spring Boot ログイン画面 \- 公式サンプルコード](https://spring.pleiades.io/guides/gs/securing-web)
-* [Spring Boot JPA でインメモリ H2 データアクセス \- 公式サンプルコード](https://spring.pleiades.io/guides/gs/accessing-data-jpa)
-* [Spring Security 6\.0 入門](https://zenn.dev/kktworks/books/spring_security_6_sample_book)
-
-
-# DBユーザーでログインできるようにする
-
-## UserDetailsService 実装
+## 5. UserDetailsService 実装
 
 `src/main/java/com/example/demo/service/CustomUserDetailsService.java`
 
@@ -183,7 +156,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = userRepository.findByUsername(username)
             .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
-        // 権限を SimpleGrantedAuthority でラップ
         return new org.springframework.security.core.userdetails.User(
             user.getUsername(),
             user.getPassword(),
@@ -193,32 +165,78 @@ public class CustomUserDetailsService implements UserDetailsService {
 }
 ```
 
-## Security設定に UserDetailsService を追加
+---
 
-`src/main/java/com/example/demo/config/WebSecurityConfig.java`
+## 6. Controller 作成
+
+`src/main/java/com/example/demo/controller/UserController.java`
 
 ```java
-@Bean
-public SecurityFilterChain filterChain(HttpSecurity http, CustomUserDetailsService userDetailsService) throws Exception {
-    http
-        .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/", "/register", "/css/**").permitAll()
-            .anyRequest().authenticated()
-        )
-        .formLogin(form -> form
-            .loginPage("/login") // カスタムログインページを指定
-            .permitAll()
-        )
-        .logout(withDefaults());
+package com.example.demo.controller;
 
-    // UserDetailsService とパスワードエンコーダを設定
-    http.userDetailsService(userDetailsService);
+import com.example.demo.entity.User;
+import com.example.demo.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
-    return http.build();
+@Controller
+public class UserController {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @GetMapping("/")
+    public String home() {
+        return "home"; // home.html
+    }
+
+    @GetMapping("/register")
+    public String showRegistrationForm(Model model) {
+        model.addAttribute("user", new User());
+        return "register"; // register.html
+    }
+
+    @PostMapping("/register")
+    public String registerUser(@ModelAttribute User user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userRepository.save(user);
+        return "redirect:/login"; // 登録後にログイン画面へ
+    }
 }
 ```
 
-## カスタムログインページの作成（任意）
+---
+
+## 7. HTML フォーム（register.html）
+
+`src/main/resources/templates/register.html`
+
+```html
+<form action="/register" method="post">
+  <label>ユーザー名：</label>
+  <input type="text" name="username" required><br>
+
+  <label>パスワード：</label>
+  <input type="password" name="password" required><br>
+
+  <label>権限：</label><br>
+  <input type="radio" name="role" value="ROLE_USER" checked> 一般ユーザー<br>
+  <input type="radio" name="role" value="ROLE_ADMIN"> 管理者<br>
+
+  <button type="submit">登録</button>
+</form>
+```
+
+---
+
+## 8. カスタムログインページ
 
 `src/main/resources/templates/login.html`
 
@@ -234,19 +252,29 @@ public SecurityFilterChain filterChain(HttpSecurity http, CustomUserDetailsServi
 </form>
 ```
 
-## アプリ起動と動作確認
+---
 
-1. H2 DB を起動（インメモリなので特別操作は不要）
-2. `/register` からユーザーを新規作成
-3. `/login` ページで登録したユーザー名とパスワードを入力
-4. ログイン成功で `/`（ホームページ）にリダイレクト
+## 9. アプリ起動と動作確認
 
-## 参考リンク
+1. H2 DB はインメモリなので特別操作不要
+2. `/register` でユーザーを新規作成
+3. `/login` で登録したユーザー名・パスワードでログイン
+4. 成功すると `/`（ホームページ）にリダイレクト
 
-* [[Spring Security 6: UserDetailsService の使い方](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/user-details.html)](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/user-details.html)
-* [[Spring Boot + JPA で DB 認証を設定する公式サンプル](https://spring.pleiades.io/guides/gs/securing-web/)](https://spring.pleiades.io/guides/gs/securing-web/)
+---
 
-# 管理者のみ新規ユーザー作成可能にする場合
+## 10. 管理者のみ新規ユーザー作成可能にする場合
 
 * `/admin/**` パスにアクセス制御を設定
-* `@PreAuthorize("hasRole('ADMIN')")` をControllerメソッドに追加
+* Controller メソッドに `@PreAuthorize("hasRole('ADMIN')")` を追加
+
+---
+
+## 11. 参考リンク
+
+* [[Spring Boot ログイン画面 公式サンプルコード](https://spring.pleiades.io/guides/gs/securing-web)](https://spring.pleiades.io/guides/gs/securing-web)
+* [[Spring Boot JPA でインメモリ H2 データアクセス 公式サンプルコード](https://spring.pleiades.io/guides/gs/accessing-data-jpa)](https://spring.pleiades.io/guides/gs/accessing-data-jpa)
+* [[Spring Security 6 入門](https://zenn.dev/kktworks/books/spring_security_6_sample_book)](https://zenn.dev/kktworks/books/spring_security_6_sample_book)
+* [[Spring Security 6: UserDetailsService の使い方](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/user-details.html)](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/user-details.html)
+
+---
