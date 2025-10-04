@@ -64,5 +64,5 @@ git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
     * [リポジトリをクローンする \- GitHub Docs](https://docs.github.com/ja/repositories/creating-and-managing-repositories/cloning-a-repository)
 
 # 依存関係を後から追加したい場合
-1. [Spring Initializr](https://start.spring.io/)を開き、`Add dependencies`から追加したい依存関係をクリック
-2. `Explore`からbuild.gradleを開き、`dependencies {}`内の該当行をコピーして、ローカルの`build.gradle`ファイルに追記する
+1. [Spring Initializr](https://start.spring.io/)を開き、`Add dependencies`ボタンから追加したい依存関係をクリック
+2. `Explore`ボタンからbuild.gradleを開き、`dependencies {}`内の該当行をコピーして、ローカルの`build.gradle`ファイルに追記する
