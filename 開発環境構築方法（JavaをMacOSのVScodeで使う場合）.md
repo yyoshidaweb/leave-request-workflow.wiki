@@ -33,9 +33,14 @@ public class Hello {
     }
 }
 ```
+
+4. VScode右上の▶️ボタンをクリックし、Javaアプリケーションを実行する
+
+<img width="152" height="32" alt="スクリーンショット 2025-10-04 11 20 44" src="https://github.com/user-attachments/assets/cf699b54-00d9-44ba-8c25-6ac0a7d442f4" />
+
 VScode上のターミナルに`Hello World`と表示されればOK
 
-4. 動作確認ができたら作成したフォルダは不要なので削除して構いません。
+5. 動作確認ができたら作成したフォルダは不要なので削除して構いません。
 
 * 参考リンク
     * [Javaをvscodeで使う\(macOS\) \#VSCode \- Qiita](https://qiita.com/kobari_h/items/4b39f4a9772cc4ee2b0a)
