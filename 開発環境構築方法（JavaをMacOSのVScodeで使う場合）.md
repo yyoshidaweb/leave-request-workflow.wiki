@@ -1,5 +1,5 @@
 # JDK17（Amazon Corretto 17）をインストール
-このプロジェクトでは実務を想定し、無料で商用利用可能なOpen JDKのひとつであるAmazon Corretto 17を利用します。
+本プロジェクトでは実務を想定し、無料で商用利用可能なOpen JDKのひとつであるAmazon Corretto 17を利用します。
 1. [ダウンロードページ](https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html)から環境に合った`.pkg`形式のファイルをダウンロードする
     * 使用PCがIntel Mac なら `x64` 用、Apple Silicon(M1/M2 など)なら`aarch64`用のファイルを選ぶ
 2. ダウンロードしたファイルを開いて、ウィザードの手順に従いインストールする
@@ -62,3 +62,7 @@ git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
 ```
 * 参考リンク
     * [リポジトリをクローンする \- GitHub Docs](https://docs.github.com/ja/repositories/creating-and-managing-repositories/cloning-a-repository)
+
+# 依存関係を後から追加したい場合
+1. [Spring Initializr](https://start.spring.io/)を開き、`Add dependencies`から追加したい依存関係をクリック
+2. `Explore`からbuild.gradleを開き、`dependencies {}`内の該当行をコピーして、ローカルの`build.gradle`ファイルに追記する
