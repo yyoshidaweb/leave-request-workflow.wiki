@@ -73,12 +73,3 @@ nothing to commit, working tree clean
 ```
 
 これでローカルの状態がリモートと完全に一致しています。
-
-## 参考：安全に実行するためのヒント
-
-| 操作目的        | コマンド                           |
-| ----------- | ------------------------------ |
-| 一時的に変更を退避   | `git stash -u`                    |
-| 退避した変更を戻す   | `git stash pop`                |
-| ローカルを完全リセット | `git reset --hard origin/main` |
-| 未追跡ファイルを削除  | `git clean -fd`                |
