@@ -68,34 +68,17 @@ git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
 * 参考リンク
     * [リポジトリをクローンする \- GitHub Docs](https://docs.github.com/ja/repositories/creating-and-managing-repositories/cloning-a-repository)
 
-
----
-
-
-# 📕おまけ
-
 ## アプリ起動方法
 ターミナルで以下のコマンドを実行する。
 ```bash
 ./gradlew bootRun 
 ```
 
-## 依存関係を後から追加したい場合
-1. [Spring Initializr](https://start.spring.io/)を開き、`Add dependencies`ボタンから追加したい依存関係をクリック
-2. `Explore`ボタンからbuild.gradleを開き、`dependencies {}`内の必要そうな行をコピーして、ローカルの`build.gradle`ファイルに追記する
-
-例：`spring-boot-starter-thymeleaf`を追加する場合
-```
-dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf' //この行を追加
-}
-```
-
-## VScodeで自動整形をオンにする
+# VScodeで自動整形をオンにする
 以下の記事を参考に、自動整形をオンにします。
 * [VSCode の Java 開発環境にフォーマッターを設定する \#Formatter \- Qiita](https://qiita.com/ryo8000/items/60714fa9c5ce261c1798#%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%82%BF%E3%83%BC%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%80%A4%E3%82%92%E5%A4%89%E6%9B%B4)
 
-### 手順（簡易版）
+## 手順（簡易版）
 VScodeの設定を開き、設定内の検索窓に以下の各設定項目名（`java.format.settings.url`など）を入力し、それぞれ設定していきます。
 1. `java.format.settings.url`に以下のフォーマッターファイルを指定
     * https://raw.githubusercontent.com/google/styleguide/gh-pages/eclipse-java-google-style.xml
@@ -106,3 +89,14 @@ VScodeの設定を開き、設定内の検索窓に以下の各設定項目名�
 1. `editor.formatOnType`のチェックをオンにする
 1. VScodeのJavaファイルを開いた状態で右クリックし、`ドキュメントのフォーマット`をクリック
     * デフォルトフォーマッタが設定されていない旨の警告が出た場合は、警告に従ってJava用のデフォルトフォーマッタを設定する
+
+# 依存関係を後から追加したい場合
+1. [Spring Initializr](https://start.spring.io/)を開き、`Add dependencies`ボタンから追加したい依存関係をクリック
+2. `Explore`ボタンからbuild.gradleを開き、`dependencies {}`内の必要そうな行をコピーして、ローカルの`build.gradle`ファイルに追記する
+
+例：`spring-boot-starter-thymeleaf`を追加する場合
+```
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf' //この行を追加
+}
+```
