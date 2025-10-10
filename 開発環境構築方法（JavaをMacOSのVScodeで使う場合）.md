@@ -68,6 +68,20 @@ git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
 * 参考リンク
     * [リポジトリをクローンする \- GitHub Docs](https://docs.github.com/ja/repositories/creating-and-managing-repositories/cloning-a-repository)
 
-# 依存関係を後から追加したい場合
+# アプリ起動方法
+ターミナルで以下のコマンドを実行する。
+```bash
+./gradlew bootRun 
+```
+
+# おまけ
+## 依存関係を後から追加したい場合
 1. [Spring Initializr](https://start.spring.io/)を開き、`Add dependencies`ボタンから追加したい依存関係をクリック
-2. `Explore`ボタンからbuild.gradleを開き、`dependencies {}`内の該当行をコピーして、ローカルの`build.gradle`ファイルに追記する
+2. `Explore`ボタンからbuild.gradleを開き、`dependencies {}`内の必要そうな行をコピーして、ローカルの`build.gradle`ファイルに追記する
+
+例：`spring-boot-starter-thymeleaf`を追加する場合
+```
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf' //この行を追加
+}
+```
