@@ -63,7 +63,7 @@ git clean -fd
 git status
 ```
 
-#### 出力例：
+出力例：
 
 ```bash
 On branch main
