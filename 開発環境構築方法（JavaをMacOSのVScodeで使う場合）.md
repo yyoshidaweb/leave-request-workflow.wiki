@@ -1,4 +1,4 @@
-# JDK17（Amazon Corretto 17）をインストール
+# 1. JDK17（Amazon Corretto 17）をインストール
 本プロジェクトでは実務を想定し、無料で商用利用可能なOpen JDKのひとつであるAmazon Corretto 17を利用します。
 1. [ダウンロードページ](https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html)から環境に合った`.pkg`形式のファイルをダウンロードする
     * 使用PCがIntel Mac なら `x64` 用、Apple Silicon(M1/M2 など)なら`aarch64`用のファイルを選ぶ
@@ -20,7 +20,7 @@ source ~/.zshrc                                                        # ~/.zshr
     * [Amazon Corretto 17 のインストール手順 \(macOS 11 以降\) \- Amazon Corretto 17](https://docs.aws.amazon.com/ja_jp/corretto/latest/corretto-17-ug/macos-install.html)
     * [Mac環境でのJava開発！環境変数・PATHの通し方を学ぼう！ \| ポテパンスタイル](https://style.potepan.com/articles/18810.html)
 
-# Extension Pack for Javaをインストール
+# 2. Extension Pack for Javaをインストール
 1. VScodeの拡張機能Extension Pack for Javaをインストール
     * 公式ドキュメント：[Extension Pack for Java \- Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
 2. VScodeを再起動する
@@ -45,7 +45,7 @@ VScode上のターミナルに`Hello World`と表示されればOK
 * 参考リンク
     * [Javaをvscodeで使う\(macOS\) \#VSCode \- Qiita](https://qiita.com/kobari_h/items/4b39f4a9772cc4ee2b0a)
 
-# Spring Boot Extension Packをインストール
+# 3. Spring Boot Extension Packをインストール
 1. VScodeの拡張機能Spring Boot Extension Packをインストールする
     * 公式ドキュメント：[Spring Boot Extension Pack \- Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)
 2. VScodeを再起動
@@ -60,7 +60,7 @@ VScode上のターミナルに`Hello World`と表示されればOK
 
 4. 動作確認ができたら作成したフォルダは不要なので削除して構いません。
 
-# このリポジトリをgit cloneする
+# 4. 本リポジトリをgit cloneする
 VScodeで任意のフォルダを開き、ターミナルで以下のコマンドを実行してこのリポジトリをgit cloneする
 ```
 git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
@@ -74,7 +74,7 @@ git clone https://github.com/yyoshidaweb/Leave-request-workflow.git
 ./gradlew bootRun 
 ```
 
-# VScodeで自動整形をオンにする
+# 5. VScodeで自動整形をオンにする（任意）
 以下の記事を参考に、自動整形をオンにします。
 * [VSCode の Java 開発環境にフォーマッターを設定する \#Formatter \- Qiita](https://qiita.com/ryo8000/items/60714fa9c5ce261c1798#%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%82%BF%E3%83%BC%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%80%A4%E3%82%92%E5%A4%89%E6%9B%B4)
 
@@ -90,11 +90,15 @@ VScodeの設定を開き、設定内の検索窓に以下の各設定項目名�
 1. VScodeのJavaファイルを開いた状態で右クリックし、`ドキュメントのフォーマット`をクリック
     * デフォルトフォーマッタが設定されていない旨の警告が出た場合は、警告に従ってJava用のデフォルトフォーマッタを設定する
 
-# 依存関係を後から追加したい場合
+---
+
+# 補足
+
+## 依存関係を後から追加したい場合
 1. [Spring Initializr](https://start.spring.io/)を開き、`Add dependencies`ボタンから追加したい依存関係をクリック
 2. `Explore`ボタンからbuild.gradleを開き、`dependencies {}`内の必要そうな行をコピーして、ローカルの`build.gradle`ファイルに追記する
 
-例：`spring-boot-starter-thymeleaf`を追加する場合
+記載例：`spring-boot-starter-thymeleaf`を追加する場合
 ```
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf' //この行を追加
