@@ -2,10 +2,10 @@
 > 
 > この記事は工事中です。参考にしないでください。
 
+# この記事のゴール
+`data.sql`で初期データとして投入したユーザーでログインした後`/dashboard`にアクセスした際にログイン中のユーザー情報を画面に表示すること。
 
-誰でも新規登録可能で、登録画面でラジオボタンにより権限を設定できる仕様です。
-DBに保存したユーザーでログインできる構成になっています。
-
+---
 
 # 依存関係を追加する
 
@@ -17,7 +17,7 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 	implementation 'org.springframework.boot:spring-boot-starter-security'
-	implementation 'org.thymeleaf.extras.thymeleaf-extras-springsecurity6'
+	implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
 	compileOnly 'org.projectlombok:lombok'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	runtimeOnly 'com.h2database:h2'
@@ -26,9 +26,13 @@ dependencies {
 	testImplementation 'org.springframework.security:spring-security-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+
 ```
 
+---
+
 # application.propertiesにH2関連の記述を追加する
+
 1. `src/main/resources/application.properties`に以下のコードを追記する
 
 ```properties
@@ -47,32 +51,10 @@ spring.jpa.hibernate.ddl-auto=none
 # H2コンソール
 spring.h2.console.enabled=true
 spring.h2.console.path=/h2-console
+
 ```
 
-# 3. トップページを作成
-1. CSSファイル`src/main/resources/static/css/style.css`を新規作成し、以下のコードを記述する。
-
-```css
-@charset "UTF-8";
-```
-2. HTMLファイル`src/main/resources/templates/index.html`を新規作成し、以下のコードを記述する。
-
-```html
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<link th:href="@{/css/style.css}" rel="stylesheet">
-
-<head>
-    <meta charset="UTF-8">
-    <title>トップページ</title>
-</head>
-
-<body>
-    <h1>トップページ</h1>
-</body>
-
-</html>
-```
+---
 
 # Userエンティティを作成する
 1. `src/main/java/com/example/leave_request_workflow/entity/User.java`を新規作成し、以下のコードを記述する。
@@ -100,6 +82,7 @@ public class User {
     private String name;
     private String roles;
 }
+
 ```
 
 # Userリポジトリを作成する
@@ -116,6 +99,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     // emailをキーにして検索する
     Optional<User> findByEmail(String email);
 }
+
 ```
 
 # LoginUserDetailsを作成する。
@@ -194,6 +178,7 @@ public class LoginUserDetails implements UserDetails {
         return true;
     }
 }
+
 ```
 
 # LoginUserDetailServiceを作成する
@@ -228,7 +213,7 @@ public class LoginUserDetailService implements UserDetailsService {
 
 ```
 
-# セキュリティ設定ファイルを作成する
+# SecurityConfigを作成する
 1. `src/main/java/com/example/leave_request_workflow/config/SecurityConfig.java`を新規作成し、以下のコードを記述する。
 
 ```java
@@ -254,10 +239,10 @@ public class SecurityConfig {
 
         http.formLogin(login -> login // フォーム認証を使う
                 .loginPage("/login") // ログイン認証が必要な際はこのページを表示する
+                .defaultSuccessUrl("/dashboard", true) // ログイン成功後の遷移先
                 .permitAll())
 
-                .authorizeHttpRequests(authz -> authz
-                        .requestMatchers("/css/**").permitAll() // CSSは認証不要
+                .authorizeHttpRequests(authz -> authz.requestMatchers("/css/**").permitAll() // CSSは認証不要
                         .requestMatchers("/").permitAll() // トップページは認証不要
                         .anyRequest().authenticated() // 他は認証必要
                 );
@@ -265,7 +250,164 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
 ```
+
+# Userコントローラーを作成する
+1. `src/main/java/com/example/leave_request_workflow/controller/UserController.java`を新規作成し、以下のコードを記述する
+```java
+package com.example.leave_request_workflow.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class UserController {
+    // ログイン画面を表示
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
+    // ダッシュボード画面を表示
+    @GetMapping("/dashboard")
+    public String dashboard() {
+        return "dashboard";
+    }
+}
+
+
+```
+
+
+# トップページを作成
+
+1. HTMLファイル`src/main/resources/templates/index.html`を新規作成し、以下のコードを記述する。
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>トップページ</title>
+</head>
+
+<body>
+    <h1>トップページ</h1>
+    <!-- 未ログインの場合のみ表示 -->
+    <a th:href="@{/login}" sec:authorize="!isAuthenticated()">
+        ログイン
+    </a>
+</body>
+
+</html>
+
+```
+
+
+# ログインページを作成する
+1. `src/main/resources/templates/login.html`を新規作成し、以下のコードを記述する
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ログイン</title>
+</head>
+
+<body>
+    <form th:action="@{/login}" method="post">
+        <h3>ログインしてください。</h3>
+        <div th:if="${param.error}">
+            <div th:if="${session.containsKey('SPRING_SECURITY_LAST_EXCEPTION')}">
+                <span th:text="${session.SPRING_SECURITY_LAST_EXCEPTION.message}"></span>
+            </div>
+        </div>
+        <input type="text" name="username" placeholder="ユーザー名" required />
+        <input type="password" name="password" placeholder="パスワード" required />
+        <button name="Submit" value="Login" type="Submit">ログイン</button>
+    </form>
+</body>
+
+</html>
+
+```
+
+
+# ダッシュボードページを作成する
+
+`src/main/resources/templates/dashboard.html`を新規作成し、以下のコードを記述する。
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ダッシュボード</title>
+</head>
+
+<body>
+    <h1>ダッシュボード</h1>
+    <p>こんにちは、<span sec:authentication="principal.name"></span>さん。</p>
+    <p>あなたの権限 =
+        <!-- 管理者にのみ表示 -->
+        <span sec:authorize="hasRole('ADMIN')">管理者</span>
+        <!-- 一般ユーザーにのみ表示 -->
+        <span sec:authorize="hasRole('USER')">一般ユーザー</span>
+    </p>
+    <form th:action="@{/logout}" method="post">
+        <input type="submit" name="logout" value="ログアウト" />
+    </form>
+</body>
+
+</html>
+
+```
+
+# 初期データを投入する
+1. `src/main/resources/schema.sql`を新規作成し、以下のコードを記述する
+
+```sql
+-- ユーザー
+DROP TABLE IF EXISTS users; -- 既存のテーブルを削除する
+CREATE TABLE users (
+    id              BIGINT          PRIMARY KEY AUTO_INCREMENT,
+    email           VARCHAR(100)    UNIQUE NOT NULL,
+    password        VARCHAR(255)    NOT NULL,
+    name            VARCHAR(100)    NOT NULL,
+    roles           VARCHAR(100)
+);
+```
+
+2. `src/main/resources/data.sql`を新規作成し、以下のコードを記述する
+
+```sql
+-- ユーザー
+INSERT INTO users(email, password, name, roles)
+VALUES
+('admin@example.com', '$2a$10$q08VsE/SN0No.2Ap62QsQOZa2yypv6reZkZ7C3oEABTy2xreKLRLW', 'admin', 'ROLE_ADMIN'),
+('user@example.com', '$2a$10$q08VsE/SN0No.2Ap62QsQOZa2yypv6reZkZ7C3oEABTy2xreKLRLW', 'user', 'ROLE_USER');
+```
+
+これで、アプリを起動する度に毎回以下2名分のテストユーザーが作成されるようになりました。
+
+`./gradlew bootRun`コマンドでアプリを起動し、 http://localhost:8080/dashboard にアクセスしてみてください。
+
+まだログインしていないので http://localhost:8080/login にリダイレクトされるはずです。
+
+では、 http://localhost:8080/login のフォームに以下のどちらかのユーザー名とパスワードを入力し、ログインできるか試してください。
+
+| ユーザー名  | パスワード |
+| ------------- | ------------- |
+| `admin@example.com`  | `password`  |
+| `user@example.com`  | `password`  |
+
+ログイン後、 http://localhost:8080/dashboard にリダイレクトされ、以下の画像のようにログインユーザーの情報が表示されれば成功です。
+
+<img width="350" height="251" alt="スクリーンショット 2025-10-12 18 08 15" src="https://github.com/user-attachments/assets/201ddd5f-c264-43fe-914d-c4dd3a0facb3" />
 
 # 参考リンク
 
