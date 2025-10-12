@@ -29,11 +29,11 @@ dependencies {
 
 ```
 
----
+
 
 # application.propertiesにH2関連の記述を追加する
 
-1. `src/main/resources/application.properties`に以下のコードを追記する
+`src/main/resources/application.properties`に以下のコードを追記する
 
 ```properties
 # H2組み込みDB
@@ -54,10 +54,10 @@ spring.h2.console.path=/h2-console
 
 ```
 
----
+
 
 # Userエンティティを作成する
-1. `src/main/java/com/example/leave_request_workflow/entity/User.java`を新規作成し、以下のコードを記述する。
+`src/main/java/com/example/leave_request_workflow/entity/User.java`を新規作成し、以下のコードを記述する。
 
 ```java
 package com.example.leave_request_workflow.entity;
@@ -85,7 +85,10 @@ public class User {
 
 ```
 
+
+
 # Userリポジトリを作成する
+
 `src/main/java/com/example/leave_request_workflow/repository/UserRepository.java`を新規作成し、以下のコードを記述する。
 
 ```java
@@ -103,7 +106,8 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 ```
 
 # LoginUserDetailsを作成する。
-1. `src/main/java/com/example/leave_request_workflow/config/LoginUserDetails.java`を新規作成し、以下のコードを記述する。
+
+`src/main/java/com/example/leave_request_workflow/config/LoginUserDetails.java`を新規作成し、以下のコードを記述する。
 
 ```java
 package com.example.leave_request_workflow.config;
@@ -181,8 +185,11 @@ public class LoginUserDetails implements UserDetails {
 
 ```
 
+
+
 # LoginUserDetailServiceを作成する
-1. `src/main/java/com/example/leave_request_workflow/config/LoginUserDetailService.java`を新規作成し、以下のコードを記述する
+
+`src/main/java/com/example/leave_request_workflow/config/LoginUserDetailService.java`を新規作成し、以下のコードを記述する
 
 ```java
 package com.example.leave_request_workflow.config;
@@ -213,8 +220,11 @@ public class LoginUserDetailService implements UserDetailsService {
 
 ```
 
+
+
 # SecurityConfigを作成する
-1. `src/main/java/com/example/leave_request_workflow/config/SecurityConfig.java`を新規作成し、以下のコードを記述する。
+
+`src/main/java/com/example/leave_request_workflow/config/SecurityConfig.java`を新規作成し、以下のコードを記述する。
 
 ```java
 package com.example.leave_request_workflow.config;
@@ -253,8 +263,10 @@ public class SecurityConfig {
 
 ```
 
+
+
 # Userコントローラーを作成する
-1. `src/main/java/com/example/leave_request_workflow/controller/UserController.java`を新規作成し、以下のコードを記述する
+`src/main/java/com/example/leave_request_workflow/controller/UserController.java`を新規作成し、以下のコードを記述する
 ```java
 package com.example.leave_request_workflow.controller;
 
@@ -280,9 +292,10 @@ public class UserController {
 ```
 
 
+
 # トップページを作成
 
-1. HTMLファイル`src/main/resources/templates/index.html`を新規作成し、以下のコードを記述する。
+HTMLファイル`src/main/resources/templates/index.html`を新規作成し、以下のコードを記述する。
 
 ```html
 <!DOCTYPE html>
@@ -306,8 +319,10 @@ public class UserController {
 ```
 
 
+
 # ログインページを作成する
-1. `src/main/resources/templates/login.html`を新規作成し、以下のコードを記述する
+
+`src/main/resources/templates/login.html`を新規作成し、以下のコードを記述する
 ```html
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
@@ -334,6 +349,7 @@ public class UserController {
 </html>
 
 ```
+
 
 
 # ダッシュボードページを作成する
@@ -367,7 +383,10 @@ public class UserController {
 
 ```
 
+
+
 # 初期データを投入する
+
 1. `src/main/resources/schema.sql`を新規作成し、以下のコードを記述する
 
 ```sql
@@ -382,6 +401,8 @@ CREATE TABLE users (
 );
 ```
 
+
+
 2. `src/main/resources/data.sql`を新規作成し、以下のコードを記述する
 
 ```sql
@@ -393,6 +414,10 @@ VALUES
 ```
 
 これで、アプリを起動する度に毎回以下2名分のテストユーザーが作成されるようになりました。
+
+
+
+# 動作確認
 
 `./gradlew bootRun`コマンドでアプリを起動し、 http://localhost:8080/dashboard にアクセスしてみてください。
 
@@ -408,6 +433,8 @@ VALUES
 ログイン後、 http://localhost:8080/dashboard にリダイレクトされ、以下の画像のようにログインユーザーの情報が表示されれば成功です。
 
 <img width="350" height="251" alt="スクリーンショット 2025-10-12 18 08 15" src="https://github.com/user-attachments/assets/201ddd5f-c264-43fe-914d-c4dd3a0facb3" />
+
+
 
 # 参考リンク
 
