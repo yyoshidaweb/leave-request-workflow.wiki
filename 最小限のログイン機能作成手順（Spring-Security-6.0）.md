@@ -7,7 +7,7 @@
 
 ---
 
-# 依存関係を追加する
+# 1. 依存関係を追加する
 
 `build.gradle` の `dependencies` に以下の依存関係の中で含まれていないものがあれば追加してください。
 
@@ -31,7 +31,7 @@ dependencies {
 
 
 
-# application.propertiesにH2関連の記述を追加する
+# 2. application.propertiesにH2関連の記述を追加する
 
 `src/main/resources/application.properties`に以下のコードを追記する
 
@@ -56,7 +56,7 @@ spring.h2.console.path=/h2-console
 
 
 
-# Userエンティティを作成する
+# 3. Userエンティティを作成する
 `src/main/java/com/example/leave_request_workflow/entity/User.java`を新規作成し、以下のコードを記述する。
 
 ```java
@@ -87,7 +87,7 @@ public class User {
 
 
 
-# Userリポジトリを作成する
+# 4. Userリポジトリを作成する
 
 `src/main/java/com/example/leave_request_workflow/repository/UserRepository.java`を新規作成し、以下のコードを記述する。
 
@@ -187,7 +187,7 @@ public class LoginUserDetails implements UserDetails {
 
 
 
-# LoginUserDetailServiceを作成する
+# 5. LoginUserDetailServiceを作成する
 
 `src/main/java/com/example/leave_request_workflow/config/LoginUserDetailService.java`を新規作成し、以下のコードを記述する
 
@@ -222,7 +222,7 @@ public class LoginUserDetailService implements UserDetailsService {
 
 
 
-# SecurityConfigを作成する
+# 6. SecurityConfigを作成する
 
 `src/main/java/com/example/leave_request_workflow/config/SecurityConfig.java`を新規作成し、以下のコードを記述する。
 
@@ -265,7 +265,7 @@ public class SecurityConfig {
 
 
 
-# Userコントローラーを作成する
+# 7. Userコントローラーを作成する
 `src/main/java/com/example/leave_request_workflow/controller/UserController.java`を新規作成し、以下のコードを記述する
 ```java
 package com.example.leave_request_workflow.controller;
@@ -293,7 +293,7 @@ public class UserController {
 
 
 
-# トップページを作成
+# 8. トップページを作成
 
 HTMLファイル`src/main/resources/templates/index.html`を新規作成し、以下のコードを記述する。
 
@@ -320,7 +320,7 @@ HTMLファイル`src/main/resources/templates/index.html`を新規作成し、�
 
 
 
-# ログインページを作成する
+# 9. ログインページを作成する
 
 `src/main/resources/templates/login.html`を新規作成し、以下のコードを記述する
 ```html
@@ -352,7 +352,7 @@ HTMLファイル`src/main/resources/templates/index.html`を新規作成し、�
 
 
 
-# ダッシュボードページを作成する
+# 10. ダッシュボードページを作成する
 
 `src/main/resources/templates/dashboard.html`を新規作成し、以下のコードを記述する。
 
@@ -385,9 +385,9 @@ HTMLファイル`src/main/resources/templates/index.html`を新規作成し、�
 
 
 
-# 初期データを投入する
+# 11. H2データベースにテーブルを作成する
 
-1. `src/main/resources/schema.sql`を新規作成し、以下のコードを記述する
+`src/main/resources/schema.sql`を新規作成し、以下のコードを記述する
 
 ```sql
 -- ユーザー
@@ -403,7 +403,9 @@ CREATE TABLE users (
 
 
 
-2. `src/main/resources/data.sql`を新規作成し、以下のコードを記述する
+# 12. 初期データを投入する
+
+`src/main/resources/data.sql`を新規作成し、以下のコードを記述する
 
 ```sql
 -- ユーザー
@@ -413,11 +415,17 @@ VALUES
 ('user@example.com', '$2a$10$q08VsE/SN0No.2Ap62QsQOZa2yypv6reZkZ7C3oEABTy2xreKLRLW', 'user', 'ROLE_USER');
 ```
 
-これで、アプリを起動する度に毎回以下2名分のテストユーザーが作成されるようになりました。
+これで、アプリを起動する度にデータがリセットされ、毎回以下2名分のテストユーザーが作成されるようになります。
+
+`$2a$10$q08VsE/SN0No.2Ap62QsQOZa2yypv6reZkZ7C3oEABTy2xreKLRLW`という文字列は、`password`という文字列を[Bcrypt Encrypt \- Bcrypt Hash Generator \- Online \- Browserling Web Developer Tools](https://www.browserling.com/tools/bcrypt)でbcrypt化したものです。
+
+| ユーザー名  | パスワード |
+| ------------- | ------------- |
+| `admin@example.com`  | `password`  |
+| `user@example.com`  | `password`  |
 
 
-
-# 動作確認
+# 12. 動作確認
 
 `./gradlew bootRun`コマンドでアプリを起動し、 http://localhost:8080/dashboard にアクセスしてみてください。
 
