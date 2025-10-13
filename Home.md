@@ -1,2 +1,2 @@
-* [プロジェクト概要 · yyoshidaweb/Leave\-request\-workflow Wiki](https://github.com/yyoshidaweb/Leave-request-workflow/wiki/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E6%A6%82%E8%A6%81)
-* [開発環境構築方法（JavaをMacOSのVScodeで使う場合） · yyoshidaweb/Leave\-request\-workflow Wiki](https://github.com/yyoshidaweb/Leave-request-workflow/wiki/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95%EF%BC%88Java%E3%82%92MacOS%E3%81%AEVScode%E3%81%A7%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%EF%BC%89)
+* [プロジェクト概要](https://github.com/yyoshidaweb/Leave-request-workflow/wiki/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E6%A6%82%E8%A6%81)
+* [開発環境構築方法（JavaをMacOSのVScodeで使う場合）](https://github.com/yyoshidaweb/Leave-request-workflow/wiki/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95%EF%BC%88Java%E3%82%92MacOS%E3%81%AEVScode%E3%81%A7%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%EF%BC%89)
