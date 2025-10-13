@@ -417,7 +417,7 @@ VALUES
 
 これで、アプリを起動する度にデータがリセットされ、毎回以下2名分のテストユーザーが作成されるようになります。
 
-`$2a$10$q08VsE/SN0No.2Ap62QsQOZa2yypv6reZkZ7C3oEABTy2xreKLRLW`という文字列は、`password`という文字列を[Bcrypt Encrypt \- Bcrypt Hash Generator \- Online \- Browserling Web Developer Tools](https://www.browserling.com/tools/bcrypt)でbcrypt化したものです。
+上記、`data.sql`内の`$2a$10$q08VsE/SN0No.2Ap62QsQOZa2yypv6reZkZ7C3oEABTy2xreKLRLW`という文字列は、`password`という文字列を[Bcrypt Encrypt \- Bcrypt Hash Generator \- Online \- Browserling Web Developer Tools](https://www.browserling.com/tools/bcrypt)でbcrypt化したものです。
 
 | ユーザー名  | パスワード |
 | ------------- | ------------- |
@@ -425,7 +425,7 @@ VALUES
 | `user@example.com`  | `password`  |
 
 
-# 12. 動作確認
+# 13. 動作確認
 
 `./gradlew bootRun`コマンドでアプリを起動し、 http://localhost:8080/dashboard にアクセスしてみてください。
 
