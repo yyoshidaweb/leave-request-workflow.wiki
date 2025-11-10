@@ -6,7 +6,7 @@ PostgreSQLをローカルPCにインストールし、以下のコマンドで�
 createdb leave-request-workflow
 ```
 
-以下のファイルを作成
+以下のファイルを作成し、必要なコードを記述する。
 * `Dockerfile`
 * `src/main/resources/application-prod.properties`
 
