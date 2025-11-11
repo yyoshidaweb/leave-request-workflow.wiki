@@ -27,3 +27,5 @@
 * [Gitでローカル変更を破棄してmainブランチを最新状態に戻す手順](https://github.com/yyoshidaweb/leave-request-workflow/wiki/Git%E3%81%A7%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E5%A4%89%E6%9B%B4%E3%82%92%E7%A0%B4%E6%A3%84%E3%81%97%E3%81%A6main%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E3%82%92%E6%9C%80%E6%96%B0%E7%8A%B6%E6%85%8B%E3%81%AB%E6%88%BB%E3%81%99%E6%89%8B%E9%A0%86)
 
 * [ローカル環境でDockerでアプリを起動する方法](https://github.com/yyoshidaweb/leave-request-workflow/wiki/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%81%A7Docker%E3%81%A7%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92%E8%B5%B7%E5%8B%95%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+
+* [Thymeleafで共通レイアウトを導入する方法](https://github.com/yyoshidaweb/leave-request-workflow/wiki/Thymeleaf%E3%81%A7%E5%85%B1%E9%80%9A%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88%E3%82%92%E5%B0%8E%E5%85%A5%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
